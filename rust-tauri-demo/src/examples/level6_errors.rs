@@ -334,7 +334,7 @@ impl std::error::Error for MyError {}"#.to_string(),
     // 使用 thiserror
     result.insert(
         "使用 thiserror 库 (推荐)".to_string(),
-        r#"// Cargo.toml: thiserror = "1.0"
+        r#"// Cargo.toml: thiserror = "2.0"
 
 use thiserror::Error;
 

@@ -1,20 +1,21 @@
-use jni::objects::{JClass, JString};
-use jni::objects::JByteArray;
-use jni::sys::{jint, jstring, jboolean, jbyte, jlong};
-use jni::JNIEnv;
+use jni::errors::{Result, ThrowRuntimeExAndDefault};
+use jni::objects::{JByteArray, JClass, JString};
+use jni::sys::{jboolean, jbyte, jint, jlong};
+use jni::EnvUnowned;
 
 #[no_mangle]
-pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_getStringFromRust(
-    env: JNIEnv,
-    _class: JClass,
-) -> jstring {
-    let output = env.new_string("Hello from Rust JNI!").unwrap();
-    output.into_raw()
+pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_getStringFromRust<'local>(
+    mut env: EnvUnowned<'local>,
+    _class: JClass<'local>,
+) -> JString<'local> {
+    env.with_env(|env| -> Result<_> { JString::from_str(env, "Hello from Rust JNI!") })
+        .resolve::<ThrowRuntimeExAndDefault>()
 }
 
+// 纯计算方法不调用任何 JNI API，所以不需要把 EnvUnowned 升级为 Env
 #[no_mangle]
 pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_add(
-    _env: JNIEnv,
+    _env: EnvUnowned,
     _class: JClass,
     a: jint,
     b: jint,
@@ -24,7 +25,7 @@ pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_add(
 
 #[no_mangle]
 pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_multiply(
-    _env: JNIEnv,
+    _env: EnvUnowned,
     _class: JClass,
     a: jint,
     b: jint,
@@ -34,7 +35,7 @@ pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_multiply(
 
 #[no_mangle]
 pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_fibonacci(
-    _env: JNIEnv,
+    _env: EnvUnowned,
     _class: JClass,
     n: jint,
 ) -> jlong {
@@ -52,58 +53,63 @@ pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_fibonacci(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_reverseString(
-    mut env: JNIEnv,
-    _class: JClass,
-    input: JString,
-) -> jstring {
-    let input_str: String = env.get_string(&input).unwrap().into();
-    let reversed: String = input_str.chars().rev().collect();
-    let output = env.new_string(&reversed).unwrap();
-    output.into_raw()
+pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_reverseString<'local>(
+    mut env: EnvUnowned<'local>,
+    _class: JClass<'local>,
+    input: JString<'local>,
+) -> JString<'local> {
+    env.with_env(|env| -> Result<_> {
+        let input_str: String = input.to_string();
+        let reversed: String = input_str.chars().rev().collect();
+        JString::from_str(env, &reversed)
+    })
+    .resolve::<ThrowRuntimeExAndDefault>()
 }
 
 #[no_mangle]
 pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_xorEncrypt<'local>(
-    env: JNIEnv<'local>,
+    mut env: EnvUnowned<'local>,
     _class: JClass<'local>,
     data: JByteArray<'local>,
     key: jbyte,
 ) -> JByteArray<'local> {
-    let len = env.get_array_length(&data).unwrap();
-    let mut bytes = vec![0i8; len as usize];
-    env.get_byte_array_region(&data, 0, &mut bytes).unwrap();
+    env.with_env(|env| -> Result<_> {
+        let len = data.len(env)?;
+        let mut bytes = vec![0i8; len];
+        data.get_region(env, 0, &mut bytes)?;
 
-    for b in bytes.iter_mut() {
-        *b ^= key;
-    }
+        for b in bytes.iter_mut() {
+            *b ^= key;
+        }
 
-    let result = env.new_byte_array(len).unwrap();
-    env.set_byte_array_region(&result, 0, &bytes).unwrap();
-    result
+        let result = JByteArray::new(env, len)?;
+        result.set_region(env, 0, &bytes)?;
+        Ok(result)
+    })
+    .resolve::<ThrowRuntimeExAndDefault>()
 }
 
 #[no_mangle]
 pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_isPrime(
-    _env: JNIEnv,
+    _env: EnvUnowned,
     _class: JClass,
     n: jint,
 ) -> jboolean {
     if n < 2 {
-        return 0;
+        return false;
     }
     if n < 4 {
-        return 1;
+        return true;
     }
     if n % 2 == 0 || n % 3 == 0 {
-        return 0;
+        return false;
     }
     let mut i: jint = 5;
     while i * i <= n {
         if n % i == 0 || n % (i + 2) == 0 {
-            return 0;
+            return false;
         }
         i += 6;
     }
-    1
+    true
 }

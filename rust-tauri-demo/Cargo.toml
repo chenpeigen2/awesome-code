@@ -19,7 +19,7 @@ tokio = { version = "1", features = ["full"] }
 
 # 错误处理
 anyhow = "1.0"
-thiserror = "1.0"
+thiserror = "2.0"
 
 # 日期时间
 chrono = { version = "0.4", features = ["serde"] }
