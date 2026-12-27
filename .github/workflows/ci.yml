@@ -20,8 +20,8 @@ jobs:
       matrix:
         project: [music-player, js/text-dance]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
@@ -47,7 +47,7 @@ jobs:
       matrix:
         project: [js/openrouter-models, js/bun-demo]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
@@ -70,8 +70,8 @@ jobs:
       # 无头环境下跑 PyQt 相关测试
       QT_QPA_PLATFORM: offscreen
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
       # PyQt6 的 wheel 不自带 GL / X11 运行库，缺少这些会在 import 时直接失败
@@ -108,7 +108,7 @@ jobs:
       matrix:
         project: [flutter/flutter_getx_demo, flutter/flutter_widgets_gallery, flutter/flutter_rust_demo]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.47.5'
@@ -126,8 +126,8 @@ jobs:
     name: Java / Kotlin
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
@@ -142,7 +142,7 @@ jobs:
       matrix:
         project: [rust-tauri-demo, flutter/flutter_rust_demo/rust, android/androidx/jni-demo/rust]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       # tauri 在 Linux 上需要这些系统库
       - name: 安装 Tauri 依赖

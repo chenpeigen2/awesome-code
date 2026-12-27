@@ -76,10 +76,9 @@ awesome-code/
 ./gradlew :explore:disruptor:build
 ```
 
-**Note:** Java 25 and Kotlin 2.4.21 are used. The build auto-provisions JDK 25 via the
+**Note:** Java 25 and Kotlin 2.5.0 are used. The build auto-provisions JDK 25 via the
 foojay toolchain resolver when no matching local JDK is found (see `settings.gradle.kts`).
-Some modules are excluded due to compatibility:
-- `explore:spring-shell` - JDK 25 compatibility issues
+All modules including `explore:spring-shell` build with JDK 25 (Kotlin 2.5.0, Spring Boot 4.2.1).
 
 ### Go Projects
 
@@ -202,14 +201,14 @@ implementation(libs.bundles.grpc.all)
 | Technology | Version |
 |------------|---------|
 | Java | 25 |
-| Kotlin | 2.4.21 |
-| Gradle | 9.9.1 |
+| Kotlin | 2.5.0 |
+| Gradle | 9.9.4 |
 | JUnit | 6.1.3 |
 | Guava | 33.8.0-jre |
 | OkHttp | 5.5.1 |
-| Vert.x | 5.2.3 |
-| gRPC | 1.85.1 |
-| Dagger | 2.60.1 |
+| Vert.x | 5.2.5 |
+| gRPC | 1.86.0 |
+| Dagger | 2.61 |
 
 ## Code Style Guidelines
 
