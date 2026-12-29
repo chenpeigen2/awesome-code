@@ -52,7 +52,7 @@ pub fn sieve(limit: u64) -> Vec<u64> {
     is_prime
         .iter()
         .enumerate()
-        .filter(|(_, &prime)| prime)
+        .filter(|&(_, &prime)| prime)
         .map(|(i, _)| i as u64)
         .collect()
 }

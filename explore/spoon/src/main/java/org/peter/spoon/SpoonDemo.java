@@ -98,6 +98,8 @@ import java.util.List;
         // 直接解析字符串：不用 addInputResource 落盘，demo 自包含
         Launcher launcher = new Launcher();
         launcher.getEnvironment().setNoClasspath(true);
+        // Spoon 11.5 内置的 Eclipse JDT 最高支持到 Java 25 语法级别，在 JDK 27 上运行需显式指定
+        launcher.getEnvironment().setComplianceLevel(25);
         launcher.addInputResource(new spoon.support.compiler.VirtualFile(SAMPLE, "sample/Order.java"));
         launcher.buildModel();
         return launcher.getModel();

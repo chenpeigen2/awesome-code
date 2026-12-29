@@ -76,9 +76,9 @@ awesome-code/
 ./gradlew :explore:disruptor:build
 ```
 
-**Note:** Java 25 and Kotlin 2.5.0 are used. The build auto-provisions JDK 25 via the
+**Note:** Java 27 and Kotlin 2.5.0 are used. The build auto-provisions JDK 27 via the
 foojay toolchain resolver when no matching local JDK is found (see `settings.gradle.kts`).
-All modules including `explore:spring-shell` build with JDK 25 (Kotlin 2.5.0, Spring Boot 4.2.1).
+All modules including `explore:spring-shell` build with JDK 27 (Kotlin 2.5.0, Spring Boot 4.2.1).
 
 ### Go Projects
 
@@ -200,7 +200,7 @@ implementation(libs.bundles.grpc.all)
 
 | Technology | Version |
 |------------|---------|
-| Java | 25 |
+| Java | 27 |
 | Kotlin | 2.5.0 |
 | Gradle | 9.9.4 |
 | JUnit | 6.1.3 |
@@ -377,6 +377,6 @@ Framework and library explorations:
 
 - Gradle uses Aliyun and Tencent mirrors for faster downloads in China
 - Kotlin compiler uses `-Xjsr305=strict` for null-safety
-- Java release target: 25
+- Java release target: 27
 
 When in doubt, check existing code for patterns in each language directory.

@@ -3,8 +3,9 @@ package com.peter.coil.demo
 import android.os.Bundle
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
-import coil.load
-import coil.size.Scale
+import coil3.load
+import coil3.request.crossfade
+import coil3.size.Scale
 import com.peter.coil.demo.databinding.ActivityAdvancedBinding
 
 /**

@@ -79,7 +79,7 @@ These demos have client/server/common submodules demonstrating cross-process com
 
 ## Configuration
 
-- **SDK Versions**: compileSdk=37.1 (compileSdk=37, compileSdkMinor=1), targetSdk=37, minSdk=33
+- **SDK Versions**: compileSdk=37.2 (compileSdk=37, compileSdkMinor=2), targetSdk=37, minSdk=33
 - **Java**: VERSION_11 (source and target compatibility)
 - **Kotlin**: JVM target JVM_11
 - **AGP**: 9.5.3 (built-in Kotlin support, no need for `org.jetbrains.kotlin.android` plugin)

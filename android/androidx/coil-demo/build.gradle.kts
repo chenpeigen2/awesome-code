@@ -57,8 +57,9 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
 
-    // Coil
+    // Coil 3
     implementation(libs.coil)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.okhttp)
 
     testImplementation(libs.junit)

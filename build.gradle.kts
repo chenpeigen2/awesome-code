@@ -35,15 +35,15 @@ allprojects {
         gradlePluginPortal()
     }
 
-    // 统一 JDK 25 工具链：本机没有 25 时由 foojay resolver 自动下载（见 settings.gradle.kts）
+    // 统一 JDK 27 工具链：本机没有 27 时由 foojay resolver 自动下载（见 settings.gradle.kts）
     plugins.withType<JavaPlugin> {
         extensions.configure<JavaPluginExtension> {
-            toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+            toolchain.languageVersion.set(JavaLanguageVersion.of(27))
         }
     }
 
     tasks.withType<JavaCompile> {
-        options.release.set(25)
+        options.release.set(27)
         options.isIncremental = true
         options.isFork = true
         options.isFailOnError = true
@@ -51,7 +51,7 @@ allprojects {
 
     tasks.withType<KotlinCompile> {
         compilerOptions.freeCompilerArgs.set(listOf("-Xjsr305=strict"))
-        compilerOptions.jvmTarget.set(JvmTarget.JVM_25)
+        compilerOptions.jvmTarget.set(JvmTarget.JVM_27)
     }
 }
 

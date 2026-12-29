@@ -2,15 +2,9 @@ package com.peter.coil.demo
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import coil.Coil
-import coil.ImageLoader
-import coil.disk.DiskCache
-import coil.imageLoader
-import coil.load
-import coil.memory.MemoryCache
-import coil.request.CachePolicy
-import coil.request.ImageRequest
-import coil.request.SuccessResult
+import coil3.imageLoader
+import coil3.load
+import coil3.request.CachePolicy
 import com.peter.coil.demo.databinding.ActivityCacheBinding
 
 /**

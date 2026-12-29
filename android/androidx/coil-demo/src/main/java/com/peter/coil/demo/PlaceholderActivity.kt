@@ -2,7 +2,11 @@ package com.peter.coil.demo
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import coil.load
+import coil3.load
+import coil3.request.crossfade
+import coil3.request.error
+import coil3.request.fallback
+import coil3.request.placeholder
 import com.peter.coil.demo.databinding.ActivityPlaceholderBinding
 
 /**

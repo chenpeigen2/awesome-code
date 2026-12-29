@@ -1,6 +1,6 @@
 rootProject.name = "awesome-code"
 
-// JDK 工具链自动下载：本机缺少匹配版本（Java 25）时，Gradle 会从 foojay 下载对应 JDK
+// JDK 工具链自动下载：本机缺少匹配版本（Java 27）时，Gradle 会从 foojay 下载对应 JDK
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }

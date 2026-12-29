@@ -20,8 +20,8 @@
     "react-native-screens": "~4.31.0"
   },
   "devDependencies": {
-    "@types/react": "~19.3.0",
-    "typescript": "^7.0.2"
+    "@types/react": "~19.3.4",
+    "typescript": "^7.1.2"
   },
   "private": true,
   "expo": {

@@ -6,7 +6,8 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import coil.load
+import coil3.load
+import coil3.request.crossfade
 import com.peter.coil.demo.databinding.ActivityBasicLoadBinding
 import java.io.File
 import androidx.core.net.toUri

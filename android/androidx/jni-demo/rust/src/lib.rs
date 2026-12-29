@@ -3,7 +3,7 @@ use jni::objects::{JByteArray, JClass, JString};
 use jni::sys::{jboolean, jbyte, jint, jlong};
 use jni::EnvUnowned;
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_getStringFromRust<'local>(
     mut env: EnvUnowned<'local>,
     _class: JClass<'local>,
@@ -13,7 +13,7 @@ pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_getStringFromR
 }
 
 // 纯计算方法不调用任何 JNI API，所以不需要把 EnvUnowned 升级为 Env
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_add(
     _env: EnvUnowned,
     _class: JClass,
@@ -23,7 +23,7 @@ pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_add(
     a + b
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_multiply(
     _env: EnvUnowned,
     _class: JClass,
@@ -33,7 +33,7 @@ pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_multiply(
     a * b
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_fibonacci(
     _env: EnvUnowned,
     _class: JClass,
@@ -52,7 +52,7 @@ pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_fibonacci(
     b
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_reverseString<'local>(
     mut env: EnvUnowned<'local>,
     _class: JClass<'local>,
@@ -66,7 +66,7 @@ pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_reverseString<
     .resolve::<ThrowRuntimeExAndDefault>()
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_xorEncrypt<'local>(
     mut env: EnvUnowned<'local>,
     _class: JClass<'local>,
@@ -89,7 +89,7 @@ pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_xorEncrypt<'lo
     .resolve::<ThrowRuntimeExAndDefault>()
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_com_peter_jni_demo_rust_RustNativeLib_isPrime(
     _env: EnvUnowned,
     _class: JClass,

@@ -7,11 +7,13 @@ import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import coil.load
-import coil.size.Size
-import coil.transform.CircleCropTransformation
-import coil.transform.RoundedCornersTransformation
-import coil.transform.Transformation
+import coil3.load
+import coil3.request.crossfade
+import coil3.request.transformations
+import coil3.size.Size
+import coil3.transform.CircleCropTransformation
+import coil3.transform.RoundedCornersTransformation
+import coil3.transform.Transformation
 import com.peter.coil.demo.databinding.ActivityTransformBinding
 
 /**
@@ -277,7 +279,7 @@ class TransformActivity : AppCompatActivity() {
     /**
      * 自定义灰度变换
      */
-    private class GrayscaleTransformation : Transformation {
+    private class GrayscaleTransformation : Transformation() {
         override val cacheKey: String = "grayscale"
 
         override suspend fun transform(input: Bitmap, size: Size): Bitmap {

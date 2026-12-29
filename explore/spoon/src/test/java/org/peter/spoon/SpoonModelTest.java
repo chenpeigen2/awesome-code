@@ -30,6 +30,7 @@ class SpoonModelTest {
         Launcher launcher = new Launcher();
         launcher.addInputResource("src/test/resources/sample");
         launcher.getEnvironment().setNoClasspath(true);
+        launcher.getEnvironment().setComplianceLevel(25);
         launcher.buildModel();
         return launcher.getModel();
     }

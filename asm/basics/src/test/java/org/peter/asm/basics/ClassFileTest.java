@@ -26,7 +26,7 @@ class ClassFileTest {
         assertEquals("org.peter.asm.basics.fixture.Greeter", greeter.javaName());
         assertEquals("java/lang/Object", greeter.superName());
         assertEquals(List.of("java/lang/Runnable"), greeter.interfaces());
-        assertEquals("25", greeter.versionName());
+        assertEquals("27", greeter.versionName());
         assertTrue(greeter.isPublic());
         assertFalse(greeter.isInterface());
         assertFalse(greeter.isAbstract());

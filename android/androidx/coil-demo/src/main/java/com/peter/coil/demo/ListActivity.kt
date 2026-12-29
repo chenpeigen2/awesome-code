@@ -6,10 +6,13 @@ import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import coil.load
-import coil.dispose
-import coil.request.CachePolicy
-import coil.request.ImageRequest
+import coil3.SingletonImageLoader
+import coil3.dispose
+import coil3.load
+import coil3.request.CachePolicy
+import coil3.request.ImageRequest
+import coil3.request.crossfade
+import coil3.request.placeholder
 import com.peter.coil.demo.databinding.ActivityListBinding
 import com.peter.coil.demo.databinding.ItemImageBinding
 
@@ -170,7 +173,7 @@ class ListActivity : AppCompatActivity() {
 
         // 实际预加载
         val prefetchImages = (31..40).map { "https://picsum.photos/200/200?random=$it" }
-        val loader = coil.Coil.imageLoader(this)
+        val loader = SingletonImageLoader.get(this)
         sb.appendLine("--- 开始预加载 10 张图片 ---")
         sb.appendLine()
 
